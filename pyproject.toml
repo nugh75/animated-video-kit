@@ -1,0 +1,21 @@
+[project]
+name = "labform-youtube-publisher"
+version = "0.1.0"
+description = "Uploader riutilizzabile LabForm per YouTube Data API v3 (upload privato, validazione, SQLite, riconciliazione)."
+requires-python = ">=3.11"
+dependencies = [
+    "google-api-python-client>=2.140.0",
+    "google-auth>=2.34.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

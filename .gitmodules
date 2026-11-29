@@ -1,0 +1,5 @@
+[submodule "custom"]
+	path = custom
+	url = https://github.com/nugh75/scienza-apprendere-custom.git
+	branch = main
+	ignore = all

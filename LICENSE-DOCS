@@ -1,0 +1,28 @@
+# Licenza per documentazione, guide e prompt
+
+Tutta la documentazione, le guide operative, i prompt e le istruzioni per agenti AI
+presenti in questo repository (`README.md`, `AGENTS.md`, `CLAUDE.md`, `GUIDA-VIDEO.md`,
+`YOUTUBE_UPLOAD.md`, `SKILLS.md`, `tools/youtube_publisher/README.md` e altri file
+Markdown di documentazione) sono rilasciati con licenza:
+
+**Creative Commons Attribuzione - Non commerciale - Condividi allo stesso modo 4.0 Internazionale (CC BY-NC-SA 4.0)**
+
+- Sintesi leggibile: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it
+- Testo legale completo: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+## In sintesi
+
+Puoi:
+- **Condividere** — riprodurre, distribuire, comunicare al pubblico, esporre in pubblico questo materiale con qualsiasi mezzo e formato.
+- **Modificare** — remixare, trasformare il materiale e basarti su di esso per qualsiasi scopo **non commerciale** (educazione, ricerca, divulgazione della conoscenza).
+
+Alle seguenti condizioni:
+- **Attribuzione (BY)** — Devi riconoscere una menzione di paternità adeguata, fornire un link alla licenza e indicare se sono state effettuate modifiche.
+- **Non commerciale (NC)** — Non puoi usare il materiale per scopi commerciali.
+- **Condividi allo stesso modo (SA)** — Se remixi, trasformi il materiale o ti basi su di esso, devi distribuire i tuoi contributi con la stessa licenza del materiale originario.
+
+## Ambito del doppio regime di licenza
+
+- **Codice sorgente** (`scripts/`, `tools/`, `src/`, `comune/`, `tests/`, configurazioni): **GNU AGPL-3.0** — vedi [LICENSE](LICENSE).
+- **Documentazione, guide e prompt**: **CC BY-NC-SA 4.0** — questo file.
+- **Dipendenze e skill di terze parti**: restano soggette alle rispettive licenze originali (vedi [SKILLS.md](SKILLS.md) e la nota su Remotion in [README.md](README.md)).

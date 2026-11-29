@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "episode_id": "serie-esempio-001",
+  "video": "video.mp4",
+  "title": "Titolo episodio di esempio | EP01",
+  "description": "Descrizione dell'episodio di esempio.\n#Didattica #Video",
+  "tags": ["didattica", "esempio", "video"],
+  "category_id": "27",
+  "language": "it",
+  "privacy_status": "private",
+  "made_for_kids": false,
+  "contains_synthetic_media": null,
+  "subtitles": [
+    {
+      "file": "subtitles.it.srt",
+      "language": "it",
+      "name": "Italiano"
+    }
+  ],
+  "playlist_id": null
+}

@@ -1,0 +1,22 @@
+{
+  "name": "animated-video-kit",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx --port 3000",
+    "studio:serie": "node scripts/render.mjs studio",
+    "compositions": "remotion compositions src/index.jsx",
+    "render": "remotion render src/index.jsx Intro out/intro.mp4",
+    "render:verticale": "remotion render src/index.jsx IntroVerticale out/intro-verticale.mp4",
+    "poster": "remotion still src/index.jsx Intro out/poster.png --frame=45",
+    "render:ep": "node scripts/render.mjs render",
+    "link:skills": "bash scripts/link-custom-skills.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "remotion": "4.0.543",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "@remotion/media": "4.0.543"
+  }
+}

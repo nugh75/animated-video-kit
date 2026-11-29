@@ -1,0 +1,48 @@
+# Dipendenze e cache
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.DS_Store
+
+# Skill di terze parti installate localmente (o collegate da custom/skills/)
+.agents/skills/*
+!.agents/skills/.gitkeep
+.claude/skills/*
+!.claude/skills/.gitkeep
+
+# Segreti, credenziali e configurazioni macchina locali
+.env
+.env.openrouter
+.env.voce
+client_secrets.json
+token.json
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.session.json
+.remotion-browser
+.ai4educ/
+PROJECT-INFO.md
+PROJECTS.md
+
+# Contenuti locali pesanti, archivi e output generati (solo sul PC)
+archivio/
+publishing/
+uploads/
+out/
+comune/campioni/
+costi.jsonl
+*.m4a
+
+# Output e media locali per chi crea serie direttamente in progetti/
+progetti/*/out/
+progetti/*/anteprime/
+progetti/*/public/voce/
+progetti/*/public/video/
+progetti/*/public/sottotitoli/
+progetti/*/public/*.mp3
+progetti/*/public/*.wav
+progetti/*/public/*.mp4
+progetti/*/public/*.ogg
