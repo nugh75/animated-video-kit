@@ -1,7 +1,7 @@
 # Licenza per documentazione, guide e prompt
 
 Tutta la documentazione, le guide operative, i prompt e le istruzioni per agenti AI
-presenti in questo repository (`README.md`, `AGENTS.md`, `CLAUDE.md`, `GUIDA-VIDEO.md`,
+presenti in questo repository (`README.md`, `SETUP.md`, `AGENTS.md`, `CLAUDE.md`, `GUIDA-VIDEO.md`,
 `YOUTUBE_UPLOAD.md`, `SKILLS.md`, `tools/youtube_publisher/README.md` e altri file
 Markdown di documentazione) sono rilasciati con licenza:
 

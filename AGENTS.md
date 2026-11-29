@@ -11,6 +11,25 @@ Leggi `GUIDA-VIDEO.md` per comandi e struttura.
 
 ## Flusso di lavoro con l'utente (obbligatorio)
 
+0. **Setup iniziale (solo la prima volta su una nuova macchina — vedi `SETUP.md`).**
+   Prima di progettare o produrre su un'installazione nuova, verifica l'ambiente con
+   `python3 scripts/verifica_setup.py` (o `npm run check:setup`):
+   - **Node.js 18+** + `npm install` (obbligatorio per Remotion) e Chromium headless
+     (`./scripts/setup-render.sh` se mancante);
+   - **Python 3.11+** (obbligatorio per `scripts/media.py`, `scripts/prepara_episodio.py`,
+     `scripts/sottotitoli.py`; `.venv` opzionale solo per `tools/youtube_publisher` e `pytest`)
+     e **FFmpeg / ffprobe**;
+   - **Whisper locale** (`whisper-cli` + `WHISPER_MODEL`), opzionale per sottotitoli gratuiti;
+   - **Chiavi API (in `.env`, copiato da `.env.example`, mai committate né stampate)**:
+     - nessuna chiave richiesta se l'utente lavora 100% in locale con voce registrata;
+     - `OPENROUTER_API_KEY` (default integrato in `scripts/media.py` per voce, immagini, video e musica);
+     - provider diretti alternativi opzionali (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY`,
+       `ELEVENLABS_API_KEY`, `FISH_API_KEY`) se l'utente preferisce usare le proprie chiavi dirette
+       invece di OpenRouter (da integrare via script/adapter o estendendo `scripts/media.py`);
+     - opzionali: `VOCE_URL` / `VOCE_API_TOKEN` (servizio voce/leggio) e credenziali YouTube
+       (`YOUTUBE_UPLOAD.md`);
+   - **Skill AI**: verifica `.agents/skills/` (vedi `SKILLS.md` per installarle dai repo originali,
+     oppure `npm run link:skills` se è presente `custom/skills/`).
 1. **Progettazione insieme, prima di qualsiasi generazione a pagamento.**
    Concorda con l'utente, una domanda alla volta o con 2-3 proposte da scegliere:
    - obiettivo, pubblico e messaggio principale;

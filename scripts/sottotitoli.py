@@ -69,7 +69,11 @@ def main(argv=None):
     audio = pathlib.Path(args.audio)
     if not audio.is_file():
         fail(f'file audio non trovato: {audio}')
-    whisper = shutil.which('whisper-cli') or (tools.get('whisper') if tools.get('whisper') and os.access(tools['whisper'], os.X_OK) else None)
+    whisper = (
+        os.environ.get('WHISPER_CLI')
+        or shutil.which('whisper-cli')
+        or (tools.get('whisper') if tools.get('whisper') and os.access(tools['whisper'], os.X_OK) else None)
+    )
     if not whisper or not args.modello or not pathlib.Path(args.modello).is_file():
         fail('whisper-cli o il modello non sono disponibili: servono l\'immagine aggiornata dell\'Ambiente (ricrealo) o --modello')
     if not shutil.which('ffmpeg'):

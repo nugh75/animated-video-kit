@@ -88,42 +88,47 @@ def fail(message):
     sys.exit(1)
 
 
-def folder_key():
-    """Chiave di una cartella sull'host: .env.openrouter scritto dalla Console alla creazione."""
-    for path in (pathlib.Path('.env.openrouter'), pathlib.Path(__file__).resolve().parent.parent / '.env.openrouter'):
-        try:
-            for line in path.read_text(encoding='utf-8').splitlines():
-                if line.startswith('OPENROUTER_API_KEY='):
-                    return line.split('=', 1)[1].strip()
-        except OSError:
-            continue
+def _read_env_file(chiave, filenames):
+    """Legge una variabile dai file locali (.env.openrouter, .env.voce, .env) senza esporre valori."""
+    root = pathlib.Path(__file__).resolve().parent.parent
+    for nome in filenames:
+        for path in (pathlib.Path(nome), root / nome):
+            try:
+                for line in path.read_text(encoding='utf-8').splitlines():
+                    stripped = line.strip()
+                    if not stripped or stripped.startswith('#') or '=' not in stripped:
+                        continue
+                    k, v = stripped.split('=', 1)
+                    if k.strip() == chiave:
+                        val = v.strip().strip('"').strip("'")
+                        if val:
+                            return val
+            except OSError:
+                continue
     return ''
+
+
+def folder_key():
+    """Chiave OpenRouter locale: .env.openrouter o .env."""
+    return _read_env_file('OPENROUTER_API_KEY', ('.env.openrouter', '.env'))
 
 
 def api_key():
     key = os.environ.get('OPENROUTER_API_KEY', '').strip() or folder_key()
     if not key:
-        fail('manca OPENROUTER_API_KEY: in Assegna Ambiente va attivato "Voce, video e immagini" '
-             'e l\'Ambiente va ricreato; per una cartella la chiave OpenRouter si sceglie alla creazione')
+        fail('manca OPENROUTER_API_KEY: impostala nell\'ambiente, in .env oppure in .env.openrouter (vedi SETUP.md)')
     return key
 
 
 def folder_env(chiave):
-    """Valore di una chiave da .env.voce scritto dalla Console nella cartella del progetto."""
-    for path in (pathlib.Path('.env.voce'), pathlib.Path(__file__).resolve().parent.parent / '.env.voce'):
-        try:
-            for line in path.read_text(encoding='utf-8').splitlines():
-                if line.startswith(chiave + '='):
-                    return line.split('=', 1)[1].strip()
-        except OSError:
-            continue
-    return ''
+    """Valore di una chiave da .env.voce o .env nella cartella del progetto."""
+    return _read_env_file(chiave, ('.env.voce', '.env'))
 
 
 def voce_url():
-    """URL del servizio voce: dall'host 127.0.0.1, dagli Ambienti il container sulla rete interna."""
+    """URL del servizio voce: ambiente, .env.voce/.env, oppure default locale/container."""
     default = 'http://voce:7871' if pathlib.Path('/.dockerenv').exists() else 'http://127.0.0.1:7871'
-    return (os.environ.get('VOCE_URL', '').strip() or default).rstrip('/')
+    return (os.environ.get('VOCE_URL', '').strip() or folder_env('VOCE_URL') or default).rstrip('/')
 
 
 def voce_token():

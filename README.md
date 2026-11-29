@@ -5,6 +5,7 @@ Kit educativo e divulgativo per produrre **video animati e motion graphics** con
 di skill consigliate, pipeline di sintesi vocale / sottotitoli locali (Whisper) e CLI di
 pubblicazione YouTube via API v3.
 
+Setup iniziale (Node.js, Python, chiavi API): [SETUP.md](SETUP.md).
 Comandi e flusso dettagliato: [GUIDA-VIDEO.md](GUIDA-VIDEO.md).
 Skill consigliate (con link ai repository originali): [SKILLS.md](SKILLS.md).
 Uploader YouTube: [YOUTUBE_UPLOAD.md](YOUTUBE_UPLOAD.md) · [tools/youtube_publisher/README.md](tools/youtube_publisher/README.md).
@@ -28,12 +29,16 @@ Il repository è progettato per separare chiaramente:
 2. **Sub-repository privato opzionale (`custom/`, git submodule)**: customizzazioni personali (`custom/AGENTS.md`, `custom/Root.jsx`, `custom/composizioni.json`, `custom/skills/`, sorgenti e storyboard delle proprie serie in `custom/progetti/`).
 3. **Contenuti pesanti e segreti (solo sul PC, esclusi da Git)**: `.env*`, credenziali OAuth, `publishing/`, file audio/video generati (`public/voce/`, `public/video/`, `public/*.mp3`), render finali (`out/`), archivi.
 
-### Avvio rapido (utenti pubblici)
+### Avvio rapido — Step 0 (utenti pubblici)
+
+Prerequisiti: **Node.js 18+** (obbligatorio per Remotion), **Python 3.11+** + **FFmpeg** (per la pipeline audio/sottotitoli). Guida completa con tutte le opzioni chiavi API (OpenRouter, chiavi dirette Gemini/OpenAI/Mistral/ElevenLabs/Fish, o modalità 100% locale senza chiavi) in [SETUP.md](SETUP.md).
 
 ```bash
 git clone https://github.com/nugh75/animated-video-kit.git
 cd animated-video-kit
 npm install
+cp .env.example .env        # opzionale: aggiungi le tue chiavi API (mai committate)
+npm run check:setup         # verifica Node.js, Python, FFmpeg, Whisper e chiavi
 
 # Renderizza le composizioni di esempio
 npm run render              # out/intro.mp4 (1920x1080)

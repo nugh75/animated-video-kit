@@ -10,7 +10,8 @@
     "render:verticale": "remotion render src/index.jsx IntroVerticale out/intro-verticale.mp4",
     "poster": "remotion still src/index.jsx Intro out/poster.png --frame=45",
     "render:ep": "node scripts/render.mjs render",
-    "link:skills": "bash scripts/link-custom-skills.sh"
+    "link:skills": "bash scripts/link-custom-skills.sh",
+    "check:setup": "python3 scripts/verifica_setup.py"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",
