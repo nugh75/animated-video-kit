@@ -21,7 +21,7 @@ Leggi `GUIDA-VIDEO.md` per comandi e struttura.
      e **FFmpeg / ffprobe**;
    - **Whisper locale** (`whisper-cli` + `WHISPER_MODEL`), opzionale per sottotitoli gratuiti;
    - **Chiavi API (in `.env`, copiato da `.env.example`, mai committate né stampate)**:
-     - nessuna chiave richiesta se l'utente lavora 100% in locale con voce registrata;
+     - la voce registrata e la sintesi vocale in locale funzionano senza chiavi API;
      - `OPENROUTER_API_KEY` (default integrato in `scripts/media.py` per voce, immagini, video e musica);
      - provider diretti alternativi opzionali (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY`,
        `ELEVENLABS_API_KEY`, `FISH_API_KEY`) se l'utente preferisce usare le proprie chiavi dirette
@@ -37,15 +37,22 @@ Leggi `GUIDA-VIDEO.md` per comandi e struttura.
    - stile visivo e personaggi;
    - script parola per parola (testo della voce) e storyboard della serie
      (scene, durate, testi a schermo, immagini, musica);
-   - voce: proponi 2-3 voci adatte (`python3 scripts/media.py modelli voce`) e
-     fagliele ascoltare con `campioni`, dicendo prima quanto costano; oppure
-     clonazione da un campione con `voce --clona`, **solo** della voce
-     dell'utente o di chi ha dato consenso esplicito, mai di terzi o di persone note;
+   - voce finale: se dopo l'anteprima serve un timbro diverso, proponi 2-3 voci
+     adatte (`python3 scripts/media.py modelli voce`) e fanne ascoltare i
+     `campioni` dopo aver concordato il costo. Per la clonazione da un campione
+     con `voce --clona` valgono le regole sul consenso nella sezione Voci;
    - musica e sottotitoli sì o no.
-   Prima di produrre presenta il riepilogo delle scelte con una stima dei costi
-   e aspetta una conferma esplicita.
+   Prima delle generazioni a pagamento presenta il riepilogo delle scelte con
+   una stima dei costi e aspetta una conferma esplicita.
 2. **Produzione** secondo lo storyboard approvato; per cambi sostanziali chiedi
    di nuovo.
+   - Per la prima anteprima narrata usa una voce sintetica generata in locale.
+     Prova il copione a schermo intero e verifica ritmo, pause e sincronizzazione
+     delle animazioni. Conserva voce e tempi della bozza in una variante separata.
+   - Dopo la revisione del montaggio, concorda se tenere la voce locale o
+     sostituirla con una voce più adatta. Mantieni gli ID delle battute e
+     ricalcola tempi, sottotitoli e sincronizzazione dall'audio scelto per
+     il render finale. Vedi [Guida video](GUIDA-VIDEO.md#voce-provvisoria-in-locale).
 3. **Resoconto finale**: cosa è stato prodotto, le scelte fatte e la tabella
    delle spese di `python3 scripts/media.py costi --csv out/costi.csv`,
    riportata per intero nella risposta. Le generazioni fatte senza

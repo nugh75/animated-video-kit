@@ -33,6 +33,24 @@ Per un'anteprima rapida di pochi secondi:
 npx remotion render src/index.jsx Intro out/prova.mp4 --frames=0-89
 ```
 
+## Voce provvisoria in locale
+
+1. **Prepara la bozza.** Parti dalle battute del copione e sintetizzale in
+   locale, per esempio con Kokoro ONNX per l'italiano. Usa gli stessi ID di
+   `battute.json` per i file audio. Tieni i file della bozza in una variante
+   separata, per esempio sotto `<progetto>/public/voce/<ep>/bozza/`, con tempi a
+   parte e un render riconoscibile come anteprima.
+2. **Verifica il montaggio.** Usa la bozza narrata per rivedere il copione,
+   misurare le pause e sincronizzare le animazioni con ciò che si sente.
+3. **Scegli la voce finale.** Dopo la revisione puoi mantenere la sintesi locale
+   oppure sostituire le battute con una voce sintetica approvata o una
+   registrazione autorizzata. Mantieni gli ID delle battute. Se la generazione
+   è a pagamento, presenta il preventivo e attendi conferma.
+4. **Riallinea l'episodio.** Misura di nuovo le durate, rigenera i sottotitoli
+   delle battute sostituite e ricalcola la timeline a partire dall'audio
+   definitivo. Controlla pause e animazioni sincronizzate nel nuovo render
+   e aggiorna `crediti.json` con le voci effettivamente usate.
+
 ## Voce, video e immagini (OpenRouter)
 
 `scripts/media.py` usa `OPENROUTER_API_KEY` (variabile d'ambiente o `.env.openrouter`,
