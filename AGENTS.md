@@ -53,6 +53,12 @@ Leggi `GUIDA-VIDEO.md` per comandi e struttura.
      sostituirla con una voce più adatta. Mantieni gli ID delle battute e
      ricalcola tempi, sottotitoli e sincronizzazione dall'audio scelto per
      il render finale. Vedi [Guida video](GUIDA-VIDEO.md#voce-provvisoria-in-locale).
+   - **Copertina YouTube (1280×720 PNG)**: per ogni episodio pronto per la
+     pubblicazione genera la copertina in locale con Remotion (`< 2 MB`, costo
+     0 €), coerente con lo stile visivo della serie e con il titolo del video
+     (titolo grande leggibile in miniatura, badge episodio, sottotitolo ad alto
+     contrasto, schema/icona SVG dedicato). Controllala visivamente prima di
+     caricarla su YouTube (`thumbnails.set`).
 3. **Resoconto finale**: cosa è stato prodotto, le scelte fatte e la tabella
    delle spese di `python3 scripts/media.py costi --csv out/costi.csv`,
    riportata per intero nella risposta. Le generazioni fatte senza

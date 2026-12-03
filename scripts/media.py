@@ -384,7 +384,8 @@ def crediti(args):
     righe = [f"Licenza: {licenza.get('codice')} ({licenza.get('url')})"]
     autori = [a for a in dati.get('autori') or [] if a]
     if autori:
-        righe.append('Autori: ' + ', '.join(autori))
+        etichetta = 'Autore: ' if len(autori) == 1 else 'Autori: '
+        righe.append(etichetta + ', '.join(autori))
     elementi = dati.get('elementi') or []
     if elementi:
         righe.append('Crediti elementi:')

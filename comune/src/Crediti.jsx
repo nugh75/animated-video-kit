@@ -13,7 +13,10 @@ export const Crediti = ({ crediti }) => {
   const scala = Math.max(width / 1920, 0.6);
   const licenza = crediti.licenza ? `${crediti.licenza.codice} — ${crediti.licenza.url}` : 'Licenza da definire';
   const righe = [];
-  if (crediti.autori && crediti.autori.length) righe.push(`Autori: ${crediti.autori.join(', ')}.`);
+  if (crediti.autori && crediti.autori.length) {
+    const etichetta = crediti.autori.length === 1 ? 'Autore' : 'Autori';
+    righe.push(`${etichetta}: ${crediti.autori.join(', ')}.`);
+  }
   for (const elemento of crediti.elementi || []) {
     let riga = elemento.cosa;
     if (elemento.autore) riga += ` — ${elemento.autore}`;

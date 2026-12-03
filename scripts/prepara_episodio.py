@@ -263,7 +263,7 @@ def timeline(tempi, parametri):
         b['da'] = cursore
         b['frames'] = math.ceil(b['durata'] * FPS)
         b['righe'] = righe(b['parole'], round(cursore / FPS * 1000), b['voce'])
-        cursore += b['frames']
+        cursore += b['frames'] + f(b.get('pausa_dopo', 0))
     voci = list(dict.fromkeys(b['scena'] for b in tempi))
     scheda = f"{int(voci[-1]) + 1:02d}"  # scheda «Per approfondire» senza voce: '10' negli episodi a 9 scene
     ordine = voci + [scheda]
