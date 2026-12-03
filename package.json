@@ -3,12 +3,12 @@
   "license": "AGPL-3.0-only",
   "private": true,
   "scripts": {
-    "studio": "remotion studio src/index.jsx --port 3000",
+    "studio": "remotion studio engines/remotion/index.jsx --port 3000",
     "studio:serie": "node scripts/render.mjs studio",
-    "compositions": "remotion compositions src/index.jsx",
-    "render": "remotion render src/index.jsx Intro out/intro.mp4",
-    "render:verticale": "remotion render src/index.jsx IntroVerticale out/intro-verticale.mp4",
-    "poster": "remotion still src/index.jsx Intro out/poster.png --frame=45",
+    "compositions": "remotion compositions engines/remotion/index.jsx",
+    "render": "remotion render engines/remotion/index.jsx Intro out/intro.mp4",
+    "render:verticale": "remotion render engines/remotion/index.jsx IntroVerticale out/intro-verticale.mp4",
+    "poster": "remotion still engines/remotion/index.jsx Intro out/poster.png --frame=45",
     "render:ep": "node scripts/render.mjs render",
     "link:skills": "bash scripts/link-custom-skills.sh",
     "check:setup": "python3 scripts/verifica_setup.py"

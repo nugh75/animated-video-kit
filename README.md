@@ -1,57 +1,55 @@
 # animated-video-kit
 
-Kit educativo e divulgativo per produrre **video animati e motion graphics** con **Remotion**
-(React → MP4), pensato per aiutare chi divulga conoscenza: prompt per agenti AI, catalogo
-di skill consigliate, pipeline di sintesi vocale / sottotitoli locali (Whisper) e CLI di
-pubblicazione YouTube via API v3.
+An educational and science-communication toolkit for producing **animated videos, motion graphics, and interactive SCORM 1.2 packages** — built around a modular **Remotion** (React → MP4) engine, multi-engine support (`bang-motion`, `lemo-opuscar`), AI agent instructions, local speech/subtitle pipelines (Whisper), and a YouTube Data API v3 publisher CLI.
 
-Setup iniziale (Node.js, Python, chiavi API): [SETUP.md](SETUP.md).
-Comandi e flusso dettagliato: [GUIDA-VIDEO.md](GUIDA-VIDEO.md).
-Skill consigliate (con link ai repository originali): [SKILLS.md](SKILLS.md).
-Uploader YouTube: [YOUTUBE_UPLOAD.md](YOUTUBE_UPLOAD.md) · [tools/youtube_publisher/README.md](tools/youtube_publisher/README.md).
+- Initial setup (Node.js, Python, FFmpeg, API keys): [docs/setup.md](docs/setup.md)
+- Video production guide & multi-engine architecture: [docs/video-guide.md](docs/video-guide.md)
+- Interactive SCORM 1.2 & Moodle export guide: [docs/scorm-guide.md](docs/scorm-guide.md)
+- Recommended AI skills & capability matrix: [docs/skills.md](docs/skills.md)
+- YouTube publisher specification & CLI: [docs/youtube-upload.md](docs/youtube-upload.md) · [tools/youtube_publisher/README.md](tools/youtube_publisher/README.md)
+- AI agent operating manual: [AGENTS.md](AGENTS.md)
 
-## Cosa contiene
+## What Is Included
 
-- **Prompt e struttura per agenti AI**: [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) e catalogo delle skill consigliate in [SKILLS.md](SKILLS.md) (le skill di terze parti non sono ridistribuite nel repository pubblico; vanno installate dai repository originali o collegate da `custom/skills/`).
-- **Motore Remotion modulare**: `src/` (`index.jsx`, `Root.jsx`, `Intro.jsx`), `comune/src/Crediti.jsx` (alias `@comune`), `remotion.config.js` con supporto opzionale a un sub-repository privato di customizzazioni (`custom/`).
-- **Pipeline audio, sottotitoli e media**:
-  - `scripts/media.py` — voce/video/immagini/musica via OpenRouter, registro costi, integrazione opzionale con servizio voce/leggio.
-  - `scripts/prepara_episodio.py` — genera voci da `battute.json`, trascrive con Whisper locale, calcola `tempi.json` e genera `.srt`.
-  - `scripts/sottotitoli.py` e `scripts/ricuci_whisper.py` — sottotitoli word-level per `@remotion/captions`.
-  - `scripts/render.mjs` — comando unico `npm run render:ep` / `npm run studio:serie` per qualsiasi serie.
-- **YouTube Publisher CLI**: `tools/youtube_publisher/` con test automatici in `tests/youtube_publisher/` (upload sempre privato per default, validazione manifest, stato SQLite, sottotitoli e playlist).
+- **AI agent prompts & editorial rules**: [AGENTS.md](AGENTS.md) (with [CLAUDE.md](CLAUDE.md) pointer) defining a 3-level workflow (Series · Single Episode · SCORM Product), series-level licensing, and mandatory application of Richard Mayer's Cognitive Theory of Multimedia Learning (CTML) principles.
+- **Modular rendering engine**: `engines/remotion/` (`index.jsx`, `Root.jsx`, `Intro.jsx`, `CustomRootEmpty.jsx`, and shared components in `engines/remotion/shared/` via the `@comune` alias), supporting per-series `Root.jsx` registration and optional private overlay (`custom/`).
+- **Audio, subtitle, media, and SCORM Python packages** (`tools/media_pipeline/`, `tools/scorm_exporter/`, `tools/youtube_publisher/`) with backward-compatible CLI wrappers in `scripts/`:
+  - `scripts/media.py` — voice, video, image, and music generation via OpenRouter, automatic cost tracking, and optional external voice/lectern service integration.
+  - `scripts/prepara_episodio.py` — generates voice tracks from `battute.json`, normalizes audio, transcribes word-level captions via local Whisper, computes `tempi.json`, and outputs `.srt`.
+  - `scripts/sottotitoli.py` — local word-level transcription for `@remotion/captions`.
+  - `scripts/esporta_scorm.py` — builds Moodle-ready interactive SCORM 1.2 `.zip` packages from an episode video and `scorm.json`.
+  - `scripts/render.mjs` — unified `npm run render:ep` and `npm run studio:serie` commands for any series.
+- **YouTube Publisher CLI**: `tools/youtube_publisher/` with automated tests in `tests/youtube_publisher/` (always uploads as `private` by default, manifest validation, SQLite state, subtitles, and playlists).
 
-## Architettura a 3 livelli (pubblico · privato · solo PC)
+## 3-Tier Architecture (Public · Private · Local-Only)
 
-Il repository è progettato per separare chiaramente:
+The repository cleanly separates:
 
-1. **Repository pubblico (questa radice)**: framework, prompt base, link alle skill, script e tool riutilizzabili. Funziona subito anche senza `custom/`.
-2. **Sub-repository privato opzionale (`custom/`, git submodule)**: customizzazioni personali (`custom/AGENTS.md`, `custom/Root.jsx`, `custom/composizioni.json`, `custom/skills/`, sorgenti e storyboard delle proprie serie in `custom/progetti/`).
-3. **Contenuti pesanti e segreti (solo sul PC, esclusi da Git)**: `.env*`, credenziali OAuth, `publishing/`, file audio/video generati (`public/voce/`, `public/video/`, `public/*.mp3`), render finali (`out/`), archivi.
+1. **Public repository (this root)**: rendering engines (`engines/remotion/`), Python packages (`tools/`), CLI wrappers (`scripts/`), base agent prompts (`AGENTS.md`), documentation (`docs/`), and tests (`tests/`). Works out of the box without `custom/`.
+2. **Optional private overlay (`custom/`, git submodule)**: personal editorial rules (`custom/AGENTS.md`), editorial registry & dashboard (`custom/editorial/`), private series sources in `custom/progetti/<series>/` (each with its own `Root.jsx` and episode-centric `src/epNN/`), custom thumbnails (`custom/copertine/`), and local skills (`custom/skills/`).
+3. **Heavy media & secrets (local machine only, gitignored)**: `.env*`, OAuth credentials, `publishing/`, generated audio/video (`public/voce/`, `public/video/`, `public/*.mp3`), final renders (`out/`), and archives.
 
-### Avvio rapido — Step 0 (utenti pubblici)
+## Quick Start (Public Users)
 
-Prerequisiti: **Node.js 18+** (obbligatorio per Remotion), **Python 3.11+** + **FFmpeg** (per la pipeline audio/sottotitoli). Guida completa con tutte le opzioni chiavi API (OpenRouter, chiavi dirette Gemini/OpenAI/Mistral/ElevenLabs/Fish, o modalità 100% locale senza chiavi) in [SETUP.md](SETUP.md).
+Prerequisites: **Node.js 18+** (required for Remotion), **Python 3.11+** + **FFmpeg** (for audio, subtitles, SCORM, and YouTube pipelines). Full setup instructions and API key options are in [docs/setup.md](docs/setup.md).
 
 ```bash
 git clone https://github.com/nugh75/animated-video-kit.git
 cd animated-video-kit
 npm install
-cp .env.example .env        # opzionale: aggiungi le tue chiavi API (mai committate)
-npm run check:setup         # verifica Node.js, Python, FFmpeg, Whisper e chiavi
+cp .env.example .env        # optional: add your API keys (never committed)
+npm run check:setup         # verify Node.js, Python, FFmpeg, Whisper, and keys
 
-# Renderizza le composizioni di esempio
+# Render the sample compositions
 npm run render              # out/intro.mp4 (1920x1080)
 npm run render:verticale    # out/intro-verticale.mp4 (1080x1920)
 npm run poster              # out/poster.png
-npm run studio              # Remotion Studio su porta 3000
+npm run studio              # Remotion Studio on port 3000
 ```
 
-> Nota: clona **senza** `--recursive` se non hai accesso al sub-repository privato `custom/`.
-> Il progetto si avvia comunque senza errori: `@custom-root` ricade automaticamente su `src/CustomRootEmpty.jsx`.
-> Per aggiungere le skill per agenti AI segui [SKILLS.md](SKILLS.md).
+> Clone **without** `--recursive` if you do not have access to the private `custom/` submodule. The project boots cleanly without it: `@custom-root` automatically falls back to `engines/remotion/CustomRootEmpty.jsx`. To install AI agent skills, see [docs/skills.md](docs/skills.md).
 
-### Avvio con overlay privato (`custom/`)
+### Quick Start with Private Overlay (`custom/`)
 
 ```bash
 git clone https://github.com/nugh75/animated-video-kit.git
@@ -62,23 +60,27 @@ npm run link:skills
 npm run compositions
 ```
 
-## Creare una nuova serie
+## Creating a New Series
 
-1. Crea `progetti/<serie>/` (oppure `custom/progetti/<serie>/` se usi l'overlay privato) con:
-   - `SERIE.md`, `serie.json`, `crediti.json`, `src/ep01/battute.json`
-2. Prepara audio, sottotitoli e timeline:
+1. Create `progetti/<series>/` (or `custom/progetti/<series>/` when using the private overlay) with:
+   - `SERIE.md`, `serie.json` (including `"licenza"` and `"engine"`), `Root.jsx`, and `src/ep01/` (`storyboard.md`, `battute.json`, `crediti.json`, scene component, and optional `scorm.json`).
+2. Prepare audio, subtitles, and timeline:
    ```bash
-   python3 scripts/prepara_episodio.py <serie>/ep01
+   python3 scripts/prepara_episodio.py <series>/ep01
    ```
-3. Scrivi le scene React importando `Crediti` da `@comune/Crediti.jsx`, registra la composizione in `src/Root.jsx` (o `custom/Root.jsx`) e aggiungila a `composizioni.json` (o `custom/composizioni.json`).
-4. Renderizza:
+3. Build React scenes importing `Crediti` from `@comune/Crediti.jsx`, wire the series `Root.jsx` into `engines/remotion/Root.jsx` (or `custom/Root.jsx`), and map the episode in `composizioni.json` (or `custom/composizioni.json`).
+4. Render or preview:
    ```bash
-   npm run render:ep -- <serie> ep01
-   npm run render:ep -- <serie> ep01 --musica
-   npm run studio:serie -- <serie>
+   npm run render:ep -- <series> ep01
+   npm run render:ep -- <series> ep01 --musica
+   npm run studio:serie -- <series>
+   ```
+5. *(Optional)* Export a SCORM 1.2 package for Moodle:
+   ```bash
+   python3 scripts/esporta_scorm.py progetti/<series>/src/ep01/scorm.json --max-mb 19
    ```
 
-## Test Python
+## Python Tests & Contributing
 
 ```bash
 uv venv .venv --python python3.12
@@ -86,12 +88,14 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/pytest
 ```
 
-## Licenza
+For branching, Pull Request, CI, and merge rules (public PR + squash-merge policy vs. private `custom/` workflow), see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Questo progetto nasce come risorsa per l'educazione e la divulgazione della conoscenza:
+## License
 
-- **Codice sorgente** (`scripts/`, `tools/`, `src/`, `comune/`, `tests/`): **GNU AGPL-3.0** — vedi [LICENSE](LICENSE).
-- **Documentazione, guide e prompt** (`README.md`, `AGENTS.md`, `GUIDA-VIDEO.md`, `YOUTUBE_UPLOAD.md`, `SKILLS.md`, ecc.): **Creative Commons CC BY-NC-SA 4.0** (Attribuzione – Non commerciale – Condividi allo stesso modo) — vedi [LICENSE-DOCS](LICENSE-DOCS).
-- **Dipendenze e skill di terze parti**:
-  - **Remotion** (`remotion`, `@remotion/cli`, `@remotion/media`, installati via npm) è soggetto alla [Remotion License](https://www.remotion.dev/docs/license) (gratuita per individui, piccoli team e usi non commerciali; licenza commerciale richiesta per aziende sopra la soglia prevista da Remotion).
-  - Le **skill per agenti AI** elencate in [SKILLS.md](SKILLS.md) restano nei rispettivi repository originali con le proprie licenze.
+This project is built as a resource for education and knowledge sharing:
+
+- **Source code** (`engines/`, `scripts/`, `tools/`, `tests/`): **GNU AGPL-3.0-only** — see [LICENSE](LICENSE).
+- **Documentation, guides, and prompts** (`README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/*.md`, etc.): **Creative Commons CC BY-NC-SA 4.0** (Attribution – NonCommercial – ShareAlike) — see [LICENSE-DOCS](LICENSE-DOCS).
+- **Third-party dependencies and skills**:
+  - **Remotion** (`remotion`, `@remotion/cli`, `@remotion/media`, installed via npm) is governed by the [Remotion License](https://www.remotion.dev/docs/license) (free for individuals, small teams, and non-commercial use; commercial license required above Remotion's company threshold).
+  - **AI agent skills** listed in [docs/skills.md](docs/skills.md) remain in their upstream repositories under their respective licenses.

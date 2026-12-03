@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>__TITOLO__</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>__TITOLO__</h1>
+        <p>__SOTTOTITOLO__</p>
+      </div>
+      <div class="status-bar">
+        <span class="pill" id="scorm-status">Connessione LMS…</span>
+        <span class="pill primary" id="progress-pill">Quiz: 0 / 0</span>
+        <span class="pill ok" id="score-pill">Punteggio: —</span>
+        <button type="button" class="btn" id="btn-summary">Riepilogo</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-card">
+        <div class="video-wrap" id="video-wrap">
+          <video id="video" preload="metadata" playsinline>
+            <source src="video.mp4" type="video/mp4">
+__TRACK_TAG__
+          </video>
+
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+          <div class="peek-bar" id="peek-bar">
+            <button type="button" class="btn btn-primary" id="btn-back-to-quiz">Torna alla domanda</button>
+          </div>
+
+          <div class="quiz-overlay" id="quiz-overlay" role="dialog" aria-modal="true" aria-labelledby="quiz-question">
+            <div class="quiz-card">
+              <div class="quiz-header">
+                <span class="quiz-badge" id="quiz-badge">Pausa di verifica</span>
+                <button type="button" class="btn btn-ghost" id="btn-peek" title="Nascondi temporaneamente la scheda per osservare il fotogramma">Osserva il fotogramma</button>
+              </div>
+              <h2 class="quiz-question" id="quiz-question"></h2>
+              <div id="quiz-body"></div>
+              <div class="feedback-box" id="quiz-feedback"></div>
+              <div class="quiz-actions">
+                <span class="time-display" id="quiz-meta"></span>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn btn-primary" id="btn-submit">Verifica risposta</button>
+                  <button type="button" class="btn btn-success" id="btn-continue" style="display:none;">Riprendi il video</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="timeline-wrap" id="timeline-wrap" title="Avanzamento video e punti di verifica">
+            <div class="timeline-track" id="timeline-track">
+              <div class="timeline-watched" id="timeline-watched"></div>
+              <div class="timeline-progress" id="timeline-progress"></div>
+            </div>
+          </div>
+          <div class="controls-row">
+            <div class="controls-left">
+              <button type="button" class="btn btn-primary" id="btn-play">Avvia</button>
+              <button type="button" class="btn" id="btn-back10" title="Indietro di 10 secondi">−10s</button>
+              <span class="time-display" id="time-display">00:00 / 00:00</span>
+            </div>
+            <div class="controls-right">
+__CC_BTN__
+              <button type="button" class="btn" id="btn-speed" title="Velocità di riproduzione">1× </button>
+              <button type="button" class="btn" id="btn-mute" title="Audio">Audio</button>
+              <button type="button" class="btn" id="btn-fullscreen" title="Schermo intero">Schermo intero</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <h2>Capitoli e verifiche</h2>
+        <div class="chapter-list" id="chapter-list"></div>
+      </aside>
+    </main>
+
+    <footer class="footer-note">
+      <span>__FOOTER_META__</span>
+      <span>Pacchetto SCORM 1.2 · I risultati vengono salvati automaticamente su Moodle</span>
+    </footer>
+  </div>
+
+  <div class="summary-modal" id="summary-modal" role="dialog" aria-modal="true">
+    <div class="summary-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h2 style="margin:0;">Riepilogo del laboratorio</h2>
+        <button type="button" class="btn" id="btn-close-summary">Chiudi</button>
+      </div>
+      <div class="summary-score">
+        <div>
+          <div class="score-big" id="summary-score-big">0%</div>
+          <div id="summary-score-sub" style="font-size:0.86rem; color:var(--tenue);"></div>
+        </div>
+        <span class="pill" id="summary-badge">In corso</span>
+      </div>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Caso</th>
+            <th>Principio</th>
+            <th>Esito</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="summary-tbody"></tbody>
+      </table>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn" id="btn-reset">Riprova i quiz</button>
+        <button type="button" class="btn btn-primary" id="btn-close-summary-2">Torna al video</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scorm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

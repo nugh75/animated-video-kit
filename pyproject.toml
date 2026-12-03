@@ -1,7 +1,11 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "labform-youtube-publisher"
+name = "animated-video-kit"
 version = "0.1.0"
-description = "Uploader riutilizzabile LabForm per YouTube Data API v3 (upload privato, validazione, SQLite, riconciliazione)."
+description = "Python toolchain for animated video production: media pipeline, SCORM 1.2 exporter, and YouTube Data API v3 publisher."
 requires-python = ">=3.11"
 dependencies = [
     "google-api-python-client>=2.140.0",
@@ -15,6 +19,12 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
 ]
+
+[tool.setuptools.packages.find]
+include = ["tools*"]
+
+[tool.setuptools.package-data]
+"tools.scorm_exporter" = ["templates/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
