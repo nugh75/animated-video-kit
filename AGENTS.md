@@ -62,7 +62,7 @@ Agree with the user (one question at a time, or 2–3 concrete proposals to choo
 3. **Format & target duration** (16:9, 9:16, 1:1; typical episode length).
 4. **Visual identity & characters** (color palette, typography, layout language, thumbnail theme).
 5. **Voice strategy** (local preview TTS, recorded human voice via lectern, approved cloned voice, or OpenRouter TTS — see Voice Rules below).
-6. **Music & subtitles** (background music yes/no; burned-in and/or `.srt` subtitles).
+6. **Music & subtitles** (background music yes/no; **never** burn subtitles into the video — always deliver external `.srt` tracks in both the primary language and English).
 7. **Series license** (stored in `serie.json` `"licenza"`, inherited by all episodes and SCORM exports).
 
 ### Level 2 — Single Episode Production
@@ -75,7 +75,7 @@ Agree with the user (one question at a time, or 2–3 concrete proposals to choo
    - Generate a first narrated preview using a local synthetic voice (e.g., Kokoro ONNX). Keep draft voice files and timings in a separate variant (e.g., `public/voce/<ep>/bozza/`).
    - Review pacing, breathing pauses, Mayer CTML compliance, and animation sync full-screen.
 3. **Final audio & render**:
-   - After montage review, agree whether to keep the local voice or switch to an approved final voice / human recording. Preserve line IDs in `battute.json`, re-run `scripts/prepara_episodio.py <series>/<ep>` to recompute `tempi.json` and `.srt`, and update `crediti.json`.
+   - After montage review, agree whether to keep the local voice or switch to an approved final voice / human recording. Preserve line IDs in `battute.json`, re-run `scripts/prepara_episodio.py <series>/<ep>` to recompute `tempi.json` and the primary `.srt`, produce the companion **English `.en.srt`**, keep the rendered video **free of burned-in subtitles**, and update `crediti.json`.
    - **YouTube Thumbnail (1280×720 PNG)**: for every publishable episode, render a local Remotion thumbnail (`< 2 MB`, 0 € cost) matching the series identity and video title (large legible title at thumbnail size, episode badge, high-contrast subtitle, dedicated SVG diagram/icon). Visually inspect it before uploading (`thumbnails.set`).
 4. **Final report**:
    - Summarize what was produced, key design choices, and include the **complete expense table** from `python3 scripts/media.py costi --csv out/costi.csv` in your reply. Generations made outside `scripts/media.py` (e.g., external music) must be noted as "outside registry".
@@ -184,7 +184,8 @@ custom/                         (optional) private git submodule
   ```bash
   python3 scripts/media.py crediti --file <project>/src/<ep>/crediti.json -o <project>/out/<ep>-descrizione.txt
   ```
-- **Local subtitles (Whisper)**: `python3 scripts/sottotitoli.py <project>/public/voce/<ep>/s1.wav -o <project>/public/sottotitoli/<ep>/s1.json` generates word-level timings in `@remotion/captions` format using local `whisper.cpp` (`WHISPER_MODEL`). Always use it instead of estimating timings manually.
+- **No burned-in subtitles (mandatory)**: **never** render hardcoded/burned-in subtitles on top of the video (consistent with Mayer's Redundancy principle). This applies to all new videos from now on and whenever older videos are re-rendered or rebuilt. Always deliver external `.srt` closed-caption tracks in **both** the primary language (`<ep>.srt` / `<ep>.it.srt`) and **English** (`<ep>.en.srt`).
+- **Local subtitles (Whisper)**: `python3 scripts/sottotitoli.py <project>/public/voce/<ep>/s1.wav -o <project>/public/sottotitoli/<ep>/s1.json` generates word-level timings in `@remotion/captions` format using local `whisper.cpp` (`WHISPER_MODEL`). Use it for timing sync (`tempi.json`) and `.srt` export rather than burning captions into the video.
 - **YouTube publishing**: `tools/youtube_publisher` provides a reusable CLI (YouTube Data API v3, SQLite state, always uploads as `private` by default). See [docs/youtube-upload.md](docs/youtube-upload.md) and [tools/youtube_publisher/README.md](tools/youtube_publisher/README.md).
 
 ---

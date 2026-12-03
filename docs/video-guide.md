@@ -146,9 +146,11 @@ python3 scripts/prepara_episodio.py <series>/<ep>
 
 ---
 
-## 7. Episode Prep & Local Subtitles (Whisper)
+## 7. Episode Prep & External Subtitles (Whisper — No Burned-In Captions)
 
-`scripts/prepara_episodio.py <series>/<ep>` reads `<project>/src/<ep>/battute.json` and `<project>/serie.json`, generates any missing voice files, normalizes loudness, transcribes locally with `whisper.cpp` (`scripts/sottotitoli.py`), writes `src/<ep>/tempi.json`, and exports `<project>/out/<ep>.srt`.
+> **Mandatory subtitle rule:** **never** burn/hardcode subtitles into the rendered video (applies to all new videos and whenever older videos are re-rendered or rebuilt, in line with Mayer's Redundancy principle). Always provide external `.srt` closed-caption tracks in **both** the primary language (`<ep>.srt` / `<ep>.it.srt`) and **English** (`<ep>.en.srt`).
+
+`scripts/prepara_episodio.py <series>/<ep>` reads `<project>/src/<ep>/battute.json` and `<project>/serie.json`, generates any missing voice files, normalizes loudness, transcribes locally with `whisper.cpp` (`scripts/sottotitoli.py`), writes `src/<ep>/tempi.json`, and exports `<project>/out/<ep>.srt`. Add the companion English translation `<project>/out/<ep>.en.srt` alongside it for YouTube/player uploads.
 
 To transcribe a single audio file directly:
 
