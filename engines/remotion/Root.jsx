@@ -1,5 +1,5 @@
 import { Composition } from 'remotion';
-import { Intro } from './Intro.jsx';
+import { Intro } from './examples/Intro.jsx';
 import { CustomCompositions } from '@custom-root';
 
 const defaultProps = { titolo: 'Titolo del video', sottotitolo: 'Sottotitolo' };

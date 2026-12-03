@@ -143,14 +143,14 @@ def main():
     yt_chan = key_source('YOUTUBE_CHANNEL_ID', dotenv_map)
     yt_sec = key_source('YOUTUBE_CLIENT_SECRETS', dotenv_map)
     row('OK' if (yt_chan and yt_sec) else '--', 'YouTube Publisher CLI',
-        'configurato (.env)' if (yt_chan and yt_sec) else 'non configurato (opzionale — vedi YOUTUBE_UPLOAD.md)')
+        'configurato (.env)' if (yt_chan and yt_sec) else 'non configurato (opzionale — vedi docs/youtube-upload.md)')
 
     # 3. Skill e overlay privato
     print('\n[3/4] Skill AI e overlay custom/')
     skills_dir = ROOT / '.agents' / 'skills'
     skills = sorted(p.name for p in skills_dir.iterdir() if p.is_dir() and (p / 'SKILL.md').is_file()) if skills_dir.is_dir() else []
     row('OK' if skills else '--', 'Skill in .agents/skills/',
-        f'{len(skills)} presenti' if skills else 'nessuna installata (vedi SKILLS.md o npm run link:skills)')
+        f'{len(skills)} presenti' if skills else 'nessuna installata (vedi docs/skills.md o npm run link:skills)')
 
     custom_root = ROOT / 'custom' / 'Root.jsx'
     row('OK' if custom_root.is_file() else '--', 'Overlay privato custom/',
@@ -165,7 +165,7 @@ def main():
         missing_core.append('npm install')
     if missing_core:
         print('  Mancano prerequisiti base: ' + ', '.join(missing_core))
-        print('  Leggi SETUP.md per le istruzioni passo-passo.')
+        print('  Leggi docs/setup.md per le istruzioni passo-passo.')
         return 1
 
     print('  Prerequisiti base soddisfatti! Prova: npm run poster && npm run render')

@@ -114,7 +114,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sub.add_argument("--dry-run", action="store_true", help="Mostra cosa farebbe senza scritture remote")
 
     p_app2 = sub.add_parser("applica", help="Applica un piano JSON: playlist e sottotitoli per una serie di video")
-    p_app2.add_argument("--piano", required=True, type=Path, help="File JSON del piano (vedi YOUTUBE_UPLOAD.md)")
+    p_app2.add_argument("--piano", required=True, type=Path, help="File JSON del piano (vedi docs/youtube-upload.md)")
     p_app2.add_argument("--sostituisci", action="store_true", help="Sostituisce le tracce di sottotitoli già presenti")
     p_app2.add_argument("--dry-run", action="store_true", help="Valida e mostra cosa farebbe senza scritture remote")
 

@@ -15,7 +15,7 @@ if (browser && fs.existsSync(browser)) Config.setBrowserExecutable(browser);
 // Alias Webpack per disaccoppiare il framework pubblico dal sub-repo privato custom/.
 // Se custom/Root.jsx non è presente (es. clone del solo repo pubblico), usa il fallback vuoto.
 const customRoot = path.join(process.cwd(), 'custom', 'Root.jsx');
-const emptyRoot = path.join(process.cwd(), 'src', 'CustomRootEmpty.jsx');
+const emptyRoot = path.join(process.cwd(), 'engines', 'remotion', 'CustomRootEmpty.jsx');
 
 Config.overrideWebpackConfig((current) => ({
   ...current,
@@ -23,7 +23,7 @@ Config.overrideWebpackConfig((current) => ({
     ...current.resolve,
     alias: {
       ...(current.resolve?.alias || {}),
-      '@comune': path.join(process.cwd(), 'comune', 'src'),
+      '@comune': path.join(process.cwd(), 'engines', 'remotion', 'shared'),
       '@custom-root': fs.existsSync(customRoot) ? customRoot : emptyRoot,
     },
   },
