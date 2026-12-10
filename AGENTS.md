@@ -71,13 +71,24 @@ Agree with the user (one question at a time, or 2–3 concrete proposals to choo
    - Agree on the episode's learning objective, key message, and **verbatim voiceover script** (`battute.json`).
    - Draft the **storyboard** (`src/epNN/storyboard.md`: scenes, durations, on-screen visual cues, graphics, music, and an explicit Mayer CTML check).
    - If a paid voice or media generation is needed, propose 2–3 voice options (`python3 scripts/media.py modelli voce`), offer `campioni` after agreeing on cost, present a **cost estimate summary**, and wait for explicit approval.
-2. **Local draft preview first**:
-   - Generate a first narrated preview using a local synthetic voice (e.g., Kokoro ONNX). Keep draft voice files and timings in a separate variant (e.g., `public/voce/<ep>/bozza/`).
-   - Review pacing, breathing pauses, Mayer CTML compliance, and animation sync full-screen.
-3. **Final audio & render**:
-   - After montage review, agree whether to keep the local voice or switch to an approved final voice / human recording. Preserve line IDs in `battute.json`, re-run `scripts/prepara_episodio.py <series>/<ep>` to recompute `tempi.json` and the primary `.srt`, produce the companion **English `.en.srt`**, keep the rendered video **free of burned-in subtitles**, and update `crediti.json`.
+2. **Local draft preview first (narrated draft video)**:
+   - Generate a first narrated draft preview using a local synthetic voice (e.g., Kokoro ONNX). Keep draft voice files and timings in a separate variant (e.g., `public/voce/<ep>/bozza/`).
+   - Render a draft MP4 (or review in Remotion Studio with audio) so both **visuals and spoken audio** exist together before running the audit gate.
+3. **Mandatory Mayer CTML & Audio-Video Sync Audit Gate (requires rendered draft video, before final audio/render & publishing)**:
+   - **Only run this gate once the draft video with audio exists.** Inspect the actual video/stills alongside `battute.json` and `tempi.json`, and run an explicit **scene-by-scene audit** covering both **audio-video synchronization** and every **Mayer CTML** principle:
+     - **Audio-Video Synchronization (Temporal Contiguity)**: verify cue-by-cue against `tempi.json` that every visual transition, highlight, formula, or 3D state change occurs *precisely* when the voice mentions it (no early spoilers, no lagging visuals, no abrupt cuts mid-explanation).
+     - **Coherence**: any extraneous clutter, mismatched visuals (e.g., showing color while explaining grayscale brightness), or unmotivated elements?
+     - **Signaling**: is the viewer's attention clearly guided to what the voice is currently explaining?
+     - **Redundancy**: is any spoken sentence duplicated verbatim on screen, or are subtitles accidentally burned in?
+     - **Spatial Contiguity**: are labels/formulas placed right next to their visual referents?
+     - **Segmenting**: are transitions calm and gradual (no abrupt jumps between visual abstractions) with breathing pauses between conceptual units?
+     - **Pre-training**: is every prerequisite term or concept (e.g., *pixel*, *batch*, *axis*) explicitly explained and visualized *before* being used in examples?
+     - **Modality & Personalization**: is on-screen text minimal while conversational narration carries the explanation?
+   - Present a concise **CTML & Sync Audit Table** (*Principle / Sync · Status `OK / Violation` · Concrete fix*) to the user, apply any needed adjustments, and **wait for explicit confirmation** before proceeding to final paid voice generation, final production MP4 rendering, or publishing.
+4. **Final audio & render**:
+   - After passing the CTML Audit Gate, agree whether to keep the local voice or switch to an approved final voice / human recording. Preserve line IDs in `battute.json`, re-run `scripts/prepara_episodio.py <series>/<ep>` to recompute `tempi.json` and the primary `.srt`, produce the companion **English `.en.srt`**, keep the rendered video **free of burned-in subtitles**, and update `crediti.json`.
    - **YouTube Thumbnail (1280×720 PNG)**: for every publishable episode, render a local Remotion thumbnail (`< 2 MB`, 0 € cost) matching the series identity and video title (large legible title at thumbnail size, episode badge, high-contrast subtitle, dedicated SVG diagram/icon). Visually inspect it before uploading (`thumbnails.set`).
-4. **Final report**:
+5. **Final report**:
    - Summarize what was produced, key design choices, and include the **complete expense table** from `python3 scripts/media.py costi --csv out/costi.csv` in your reply. Generations made outside `scripts/media.py` (e.g., external music) must be noted as "outside registry".
 
 ### Level 3 — SCORM 1.2 Product (Interactive Course Package)

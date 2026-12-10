@@ -110,9 +110,9 @@ Before writing scene code or generating paid audio, verify every storyboard agai
 ## 5. Local Draft Voice Workflow
 
 1. **Build the draft**: synthesize lines from `src/<ep>/battute.json` locally (e.g., Kokoro ONNX). Use the exact same line IDs and keep draft audio in a separate folder (e.g., `<project>/public/voce/<ep>/bozza/`) so draft timings stay isolated.
-2. **Review pacing & sync**: inspect the narrated preview full-screen to tune pauses, transitions, and Mayer CTML alignment.
-3. **Choose the final voice**: after review, either keep the local voice or replace lines with an approved synthetic voice or authorized human recording. Keep the same line IDs. Present a cost estimate and wait for confirmation before paid generations.
-4. **Re-align the episode**: run `scripts/prepara_episodio.py <series>/<ep>` to re-measure durations, regenerate subtitles, and update `tempi.json`. Update `src/<ep>/crediti.json` with the voices actually used.
+2. **Render a narrated draft**: create a draft MP4 or play the composition with audio in Remotion Studio.
+3. **Audit the narrated draft**: play each scene and compare what appears on screen with the spoken cues in `battute.json` and the timings in `tempi.json` (or its draft variant). Check every principle in the table above, including the synchronization of each reveal, highlight, and scene change. Report the results in a table with the principle, `OK / Violation`, and the concrete fix. Apply needed corrections, check the revised preview, and obtain explicit user confirmation before final voice synthesis, the final MP4, or publishing.
+4. **Choose the final voice and re-align the episode**: keep the local voice or use the approved synthetic voice or authorized human recording. Keep the same line IDs. Present a cost estimate and obtain approval before paid generations. Run `scripts/prepara_episodio.py <series>/<ep>` to re-measure durations, regenerate subtitles, and update `tempi.json`. Update `src/<ep>/crediti.json` with the voices actually used.
 
 ---
 
