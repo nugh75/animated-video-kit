@@ -154,6 +154,8 @@ def build_video_insert_body(manifest: EpisodeManifest) -> dict[str, Any]:
     status: dict[str, Any] = {
         "privacyStatus": "private",
         "selfDeclaredMadeForKids": bool(manifest.made_for_kids),
+        "embeddable": True,
+        "publicStatsViewable": True,
     }
     if manifest.contains_synthetic_media is not None:
         status["containsSyntheticMedia"] = bool(manifest.contains_synthetic_media)
@@ -1217,8 +1219,23 @@ class YouTubePublisher:
             "privacyStatus": "private",
             "publishAt": publish_at_utc,
         }
+        # videos.update sostituisce l'intero status: reinvia i campi già impostati sul video.
         if "selfDeclaredMadeForKids" in current_status:
             update_status["selfDeclaredMadeForKids"] = bool(current_status["selfDeclaredMadeForKids"])
+        for key in ("embeddable", "publicStatsViewable", "license"):
+            if key in current_status:
+                update_status[key] = current_status[key]
+        # containsSyntheticMedia non torna da videos.list: lo si rilegge dal manifest dell'episodio.
+        manifest_dir = self._find_episode_dir_anywhere(record.episode_dir_name)
+        if manifest_dir is not None and (manifest_dir / "metadata.json").is_file():
+            try:
+                synthetic = json.loads((manifest_dir / "metadata.json").read_text(encoding="utf-8")).get(
+                    "contains_synthetic_media"
+                )
+            except (OSError, json.JSONDecodeError):
+                synthetic = None
+            if isinstance(synthetic, bool):
+                update_status["containsSyntheticMedia"] = synthetic
 
         self._execute_with_retry(
             lambda yt: yt.videos()

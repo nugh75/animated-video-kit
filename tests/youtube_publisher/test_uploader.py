@@ -199,6 +199,8 @@ def test_upload_enforces_private_metadata_and_synthetic_disclosure(
     assert body["status"]["privacyStatus"] == "private"
     assert body["status"]["selfDeclaredMadeForKids"] is False
     assert body["status"]["containsSyntheticMedia"] is True
+    assert body["status"]["embeddable"] is True
+    assert body["status"]["publicStatsViewable"] is True
 
     # Directory spostata in uploaded/ con receipt.json e file originali preservati
     archived = publisher_config.uploaded_dir / "EP001"
@@ -500,3 +502,48 @@ def test_approve_and_publish_checks_approval_future_date_and_utc_conversion(
     upd_status = fake_yt.video_updates[0]["body"]["status"]
     assert upd_status["privacyStatus"] == "private"
     assert upd_status["publishAt"] == "2026-12-01T17:00:00Z"
+
+
+def test_publish_preserves_existing_status_fields(
+    publisher_config: PublisherConfig, sample_mp4_bytes: bytes
+) -> None:
+    """videos.update sostituisce l'intero status: publish deve reinviare i campi già impostati."""
+    create_episode_folder(
+        publisher_config.ready_dir,
+        "EP_KEEP",
+        sample_mp4_bytes,
+        overrides={"contains_synthetic_media": True},
+    )
+    fake_yt = FakeYouTubeAPI(
+        videos_list_handler=lambda vid_ids: {
+            "items": [
+                {
+                    "id": vid_ids.split(",")[0],
+                    "snippet": {"title": "Test", "channelId": "UC_LABFORM_TEST_123"},
+                    "status": {
+                        "privacyStatus": "private",
+                        "uploadStatus": "processed",
+                        "selfDeclaredMadeForKids": False,
+                        "embeddable": True,
+                        "publicStatsViewable": True,
+                        "license": "creativeCommon",
+                    },
+                    "processingDetails": {"processingStatus": "succeeded"},
+                }
+            ]
+        }
+    )
+    now_ref = datetime(2026, 11, 27, 12, 0, 0, tzinfo=timezone.utc)
+    pub = _make_publisher(publisher_config, fake_yt, now_dt=now_ref)
+    pub.upload_batch()
+    pub.approve("EP_KEEP", approved_by="editor")
+
+    pub.publish("EP_KEEP", "2026-12-01T18:00:00+01:00", confirmed=True)
+
+    upd_status = fake_yt.video_updates[-1]["body"]["status"]
+    assert upd_status["privacyStatus"] == "private"
+    assert upd_status["publishAt"] == "2026-12-01T17:00:00Z"
+    assert upd_status["embeddable"] is True
+    assert upd_status["publicStatsViewable"] is True
+    assert upd_status["license"] == "creativeCommon"
+    assert upd_status["containsSyntheticMedia"] is True
